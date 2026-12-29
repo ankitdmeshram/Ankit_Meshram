@@ -11,7 +11,7 @@ menu.addEventListener("click", (event) => {
   if (event.target.closest("a")) setMenu(false);
 });
 
-document.getElementById("year").textContent = new Date().getFullYear();
+document.getElementById("year").textContent = Math.max(2027, new Date().getFullYear());
 
 // Dark and light mode: follow the device until the visitor picks one
 const root = document.documentElement;
@@ -101,6 +101,18 @@ stageTabs.forEach((tab, i) => {
 document.getElementById("stage-panels").classList.add("ready");
 showStage(0);
 
+// Copy the email address
+const copyBtn = document.getElementById("copy-email");
+copyBtn.addEventListener("click", async () => {
+  try {
+    await navigator.clipboard.writeText(copyBtn.dataset.email);
+    copyBtn.textContent = "Copied!";
+  } catch {
+    copyBtn.textContent = "Couldn't copy";
+  }
+  setTimeout(() => { copyBtn.textContent = "Copy email"; }, 2000);
+});
+
 // Reveal content on scroll
 if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
   function reveal(element, animate) {
@@ -119,7 +131,7 @@ if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
     for (const { isIntersecting, target } of entries) if (isIntersecting) reveal(target, true);
   }, { rootMargin: "0px 0px -8% 0px" });
 
-  document.querySelectorAll(".section h2, .about-text p, .quick-facts div, .section-intro, .stages, .stage-panels, .card, .job-head, .roles > li, .list li, #contact .container > p")
+  document.querySelectorAll(".section h2, .about-text p, .quick-facts div, .section-intro, .stages, .stage-panels, .card, .job-head, .roles > li, .edu-list > li, .cert-list li, .contact-cta, .contact-list li")
     .forEach((element) => {
       element.style.opacity = "0";
       element.dataset.hidden = "";
