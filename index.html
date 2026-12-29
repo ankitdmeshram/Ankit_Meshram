@@ -4,8 +4,15 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Ankit Meshram</title>
-  <meta name="claude:search" content="Personal portfolio website of Ankit Meshram, a full stack developer in India working with React, Node.js and Python FastAPI. A clean, standard developer portfolio with a sticky navbar, hero, about, skills, experience, projects, education and contact sections, with gentle scroll and hover animations. Also: developer portfolio, resume site, CV.">
+  <meta name="claude:search" content="Personal portfolio website of Ankit Meshram, a full stack developer in India working with React, Node.js and Python FastAPI. A clean, standard developer portfolio with a sticky navbar, hero, about, skills, experience, projects, education and contact sections, with gentle scroll and hover animations and a dark and light mode button. Also: developer portfolio, resume site, CV.">
   <meta name="description" content="Ankit Meshram, full stack developer. React, Node.js, Python and FastAPI.">
+  <script>
+    // Apply the saved theme before the page is drawn, so it doesn't flash
+    try {
+      const saved = localStorage.getItem("theme");
+      if (saved === "light" || saved === "dark") document.documentElement.dataset.theme = saved;
+    } catch {}
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
@@ -17,7 +24,6 @@
     <div class="progress" id="progress"></div>
     <div class="container navbar-inner">
       <a class="logo" href="#home">Ankit Meshram</a>
-      <button class="menu-btn" id="menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
       <nav class="menu" id="menu" aria-label="Main">
         <a href="#about">About</a>
         <a href="#skills">Skills</a>
@@ -25,6 +31,11 @@
         <a href="#projects">Projects</a>
         <a href="#contact">Contact</a>
       </nav>
+      <button class="theme-btn" id="theme-btn" type="button" aria-label="Switch theme">
+        <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z"/></svg>
+        <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
+      </button>
+      <button class="menu-btn" id="menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
     </div>
   </header>
 
@@ -66,20 +77,111 @@
       <div class="container">
         <h2>About me</h2>
         <div class="about-grid">
-          <div>
-            <p>I'm a software engineer who specializes in fast, responsive and modern interfaces using React, integrating REST APIs and optimizing performance.</p>
-            <p>At Acies I lead and mentor a team of four engineers, and keep code quality high through structured code reviews. I enjoy writing clean, maintainable code and building products that solve real problems.</p>
+          <div class="about-text">
+            <p class="about-lead">Software engineer with 3+ years of experience designing and delivering scalable applications.</p>
+            <p>Skilled in frontend, backend and data systems, with experience leading engineers, setting code quality standards and turning business requirements into maintainable solutions.</p>
           </div>
-          <ul class="stats">
-            <li><strong>3+</strong> years of experience</li>
-            <li><strong>40+</strong> reusable components shipped</li>
-            <li><strong>4</strong> engineers led</li>
-          </ul>
+          <dl class="quick-facts">
+            <div><dt>Education</dt><dd>Master of Computer Applications</dd></div>
+            <div><dt>Location</dt><dd>Mumbai, India</dd></div>
+            <div><dt>Current focus</dt><dd>Agentic AI and generative AI</dd></div>
+            <div><dt>Open to</dt><dd>Remote or on-site roles</dd></div>
+          </dl>
         </div>
       </div>
     </section>
 
-    <section class="section alt" id="skills">
+    <section class="section alt" id="how-i-work">
+      <div class="container">
+        <h2>How I work</h2>
+        <p class="section-intro">My development lifecycle, from the first idea to release and back again. Pick a stage to see what happens in it.</p>
+        <div class="stages" id="stages" role="tablist" aria-label="Development lifecycle">
+          <button class="stage" type="button" role="tab" id="tab-plan" aria-controls="stage-plan"><span class="step-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4h8v3H8z"/><path d="M8 5.5H5V21h14V5.5h-3M9 12h6M9 16h4"/></svg></span>Plan</button>
+          <button class="stage" type="button" role="tab" id="tab-design" aria-controls="stage-design"><span class="step-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-4L16 5l3 3L8 19z"/><path d="M14 7l3 3"/></svg></span>Design</button>
+          <button class="stage" type="button" role="tab" id="tab-develop" aria-controls="stage-develop"><span class="step-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg></span>Develop</button>
+          <button class="stage" type="button" role="tab" id="tab-review" aria-controls="stage-review"><span class="step-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l3 3 5-6"/></svg></span>Review</button>
+          <button class="stage" type="button" role="tab" id="tab-release" aria-controls="stage-release"><span class="step-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5M4 15v5h16v-5"/></svg></span>Release</button>
+          <button class="stage" type="button" role="tab" id="tab-improve" aria-controls="stage-improve"><span class="step-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17l6-6 4 4 7-8"/><path d="M15 7h6v6"/></svg></span>Improve</button>
+        </div>
+        <div class="stage-panels" id="stage-panels">
+          <article class="stage-panel" role="tabpanel" id="stage-plan" aria-labelledby="tab-plan">
+            <div>
+              <h3>Understand the problem</h3>
+              <p>Clarify the goal, the users and the constraints before writing any code.</p>
+              <ul class="points"><li>Gather and question the requirements</li><li>Break the work into small tasks</li><li>Agree on what "done" means</li></ul>
+              <button class="next-stage" type="button">Next: Design</button>
+            </div>
+            <div class="term"><div class="code-bar"><i></i><i></i><i></i><span>plan</span></div><pre><b>$</b> cat requirements.md
+- Who is it for?
+- What problem does it solve?
+- What does success look like?</pre></div>
+          </article>
+          <article class="stage-panel" role="tabpanel" id="stage-design" aria-labelledby="tab-design">
+            <div>
+              <h3>Shape the solution</h3>
+              <p>Plan a simple, scalable structure and agree on the approach early.</p>
+              <ul class="points"><li>Turn designs into components</li><li>Define the API contracts</li><li>Model the data</li></ul>
+              <button class="next-stage" type="button">Next: Develop</button>
+            </div>
+            <div class="term"><div class="code-bar"><i></i><i></i><i></i><span>design</span></div><pre><b>$</b> tree architecture
+├── interface  <i># components</i>
+├── api        <i># contracts</i>
+├── services   <i># logic</i>
+└── database   <i># models</i></pre></div>
+          </article>
+          <article class="stage-panel" role="tabpanel" id="stage-develop" aria-labelledby="tab-develop">
+            <div>
+              <h3>Write the code</h3>
+              <p>Build in small steps with clean, reusable and maintainable code.</p>
+              <ul class="points"><li>One branch for each feature</li><li>Reusable components and services</li><li>Small, clear commits</li></ul>
+              <button class="next-stage" type="button">Next: Review</button>
+            </div>
+            <div class="term"><div class="code-bar"><i></i><i></i><i></i><span>develop</span></div><pre><b>$</b> git checkout -b feature/reports
+<b>$</b> npm run dev
+<b>$</b> git add .
+<b>$</b> git commit -m "Add report builder"</pre></div>
+          </article>
+          <article class="stage-panel" role="tabpanel" id="stage-review" aria-labelledby="tab-review">
+            <div>
+              <h3>Check the quality</h3>
+              <p>Test the change and improve it through a structured code review.</p>
+              <ul class="points"><li>Lint and test the change</li><li>Open a pull request</li><li>Act on review feedback</li></ul>
+              <button class="next-stage" type="button">Next: Release</button>
+            </div>
+            <div class="term"><div class="code-bar"><i></i><i></i><i></i><span>review</span></div><pre><b>$</b> npm run lint
+<b>$</b> npm test
+<b>$</b> git push origin feature/reports
+<i># open a pull request</i></pre></div>
+          </article>
+          <article class="stage-panel" role="tabpanel" id="stage-release" aria-labelledby="tab-release">
+            <div>
+              <h3>Ship it</h3>
+              <p>Merge the approved work, build it and release a clear version.</p>
+              <ul class="points"><li>Merge into the main branch</li><li>Create the production build</li><li>Tag the version</li></ul>
+              <button class="next-stage" type="button">Next: Improve</button>
+            </div>
+            <div class="term"><div class="code-bar"><i></i><i></i><i></i><span>release</span></div><pre><b>$</b> git checkout main
+<b>$</b> git merge feature/reports
+<b>$</b> npm run build
+<b>$</b> git tag v1.0.0</pre></div>
+          </article>
+          <article class="stage-panel" role="tabpanel" id="stage-improve" aria-labelledby="tab-improve">
+            <div>
+              <h3>Learn and repeat</h3>
+              <p>Use feedback to refine performance and usability, then plan the next version.</p>
+              <ul class="points"><li>Collect user feedback</li><li>Fix issues and speed things up</li><li>Feed ideas into the next plan</li></ul>
+              <button class="next-stage" type="button">Start again: Plan</button>
+            </div>
+            <div class="term"><div class="code-bar"><i></i><i></i><i></i><span>improve</span></div><pre><b>$</b> git log --oneline
+a3f9c21 Speed up report loading
+7be04d8 Simplify the filters
+<i># back to planning v1.1.0</i></pre></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="skills">
       <div class="container">
         <h2>Skills</h2>
         <div class="grid four">
@@ -91,7 +193,7 @@
       </div>
     </section>
 
-    <section class="section" id="experience">
+    <section class="section alt" id="experience">
       <div class="container">
         <h2>Experience</h2>
         <ol class="jobs">
@@ -161,7 +263,7 @@
       </div>
     </section>
 
-    <section class="section alt" id="projects">
+    <section class="section" id="projects">
       <div class="container">
         <h2>Projects</h2>
         <div class="grid projects-main">
@@ -222,7 +324,7 @@
         </div>
     </section>
 
-    <section class="section" id="education">
+    <section class="section alt" id="education">
       <div class="container two">
         <div>
           <h2>Education</h2>
@@ -244,7 +346,7 @@
       </div>
     </section>
 
-    <section class="section alt" id="contact">
+    <section class="section" id="contact">
       <div class="container">
         <h2>Contact</h2>
         <p>I'm open to frontend, React, Node.js and MERN stack roles, remote or on-site.</p>
